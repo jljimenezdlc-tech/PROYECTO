@@ -1,0 +1,433 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Club de Ajedrez</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: #f5f4ef;
+            color: #01070a;
+        }
+        header {
+            background: #5f0505;
+            color: white;
+            text-align: center;
+            padding: 30px 15px;
+        }
+
+        header .pieza {
+            font-size: 48px;
+        }
+
+        header h1 {
+            font-size: 30px;
+            letter-spacing: 2px;
+            margin: 8px 0;
+        }
+
+        header p {
+            color: #d6b45c;
+        }
+
+        /* MENU */
+        nav {
+            background: #6d0808;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 8px;
+            padding: 14px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            padding: 11px 17px;
+            border-radius: 5px;
+            transition: .3s;
+        }
+
+        nav a:hover {
+            background: #d6b45c;
+            color: #011a46;
+        }
+
+        /* PORTADA */
+        .portada {
+            background: linear-gradient(120deg, #172b4d, #45617f);
+            color: white;
+            padding: 55px 8%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 35px;
+            flex-wrap: wrap;
+        }
+
+        .texto-portada {
+            flex: 1;
+            min-width: 260px;
+        }
+
+        .texto-portada h2 {
+            font-size: 38px;
+            margin-bottom: 18px;
+        }
+
+        .texto-portada p {
+            color: #e3e8ef;
+            font-size: 17px;
+            line-height: 1.8;
+        }
+        .imagen-mascara {
+            flex: 1;
+            min-width: 260px;
+            max-width: 470px;
+        }
+
+        .imagen-mascara img {
+            width: 100%;
+            height: 290px;
+            object-fit: cover;
+            clip-path: polygon(
+                12% 0, 100% 0,
+                100% 82%, 85% 100%,
+                0 100%, 0 18%
+            );
+            border: none;
+        }
+
+        /* SECCIONES */
+        .contenedor {
+            max-width: 1100px;
+            margin: auto;
+            padding: 55px 20px;
+        }
+
+        .titulo {
+            text-align: center;
+            color: #172b4d;
+            font-size: 29px;
+            margin-bottom: 12px;
+        }
+
+        .subtitulo {
+            text-align: center;
+            color: #777;
+            margin-bottom: 35px;
+        }
+
+        .linea {
+            width: 75px;
+            height: 4px;
+            background: #c9a646;
+            margin: 0 auto 30px;
+        }
+
+        /* GALERIA */
+        .galeria {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 25px;
+        }
+
+        .foto {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0,0,0,.09);
+            transition: .3s;
+        }
+
+        .foto:hover {
+            transform: translateY(-7px);
+            box-shadow: 0 8px 20px rgba(0,0,0,.15);
+        }
+
+        .foto img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            display: block;
+            transition: .4s;
+        }
+
+        .foto:hover img {
+            transform: scale(1.04);
+        }
+
+        .descripcion-foto {
+            padding: 18px;
+        }
+
+        .descripcion-foto h3 {
+            color: #172b4d;
+            margin-bottom: 8px;
+        }
+
+        .descripcion-foto p {
+            color: #666;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        /* ESPACIOS PARA FOTOS PROPIAS */
+        .espacio-fotos {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+        }
+
+        .foto-vacia {
+            border: 2px dashed #c9a646;
+            border-radius: 10px;
+            min-height: 180px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 20px;
+            color: #7b704f;
+            background: #fffdf7;
+        }
+
+        .foto-vacia span {
+            font-size: 35px;
+            display: block;
+            margin-bottom: 10px;
+        }
+        .audio {
+            background: #e8dfc7;
+            padding: 40px 20px;
+            text-align: center;
+        }
+
+        .audio h2 {
+            color: #172b4d;
+            margin-bottom: 12px;
+        }
+
+        .audio p {
+            color: #625b4c;
+            line-height: 1.7;
+        }
+
+        .audio-espacio {
+            max-width: 550px;
+            margin: 25px auto 0;
+            min-height: 85px;
+            border: 2px dashed #b59b58;
+            border-radius: 10px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #ffffff;
+            padding: 20px;
+        }
+
+        /* PIE DE PAGINA */
+        footer {
+            background: #172b4d;
+            color: white;
+            text-align: center;
+            padding: 25px;
+            line-height: 1.8;
+        }
+
+        footer span {
+            color: #d6b45c;
+        }
+
+        @media(max-width: 650px) {
+            .portada {
+                text-align: center;
+            }
+
+            .texto-portada h2 {
+                font-size: 29px;
+            }
+
+            .imagen-mascara {
+                margin: auto;
+            }
+
+            header h1 {
+                font-size: 24px;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="pieza">♟</div>
+        <h1>NUESTRA GALERÍA</h1>
+        <p>Club de Ajedrez | CETis 128</p>
+    </header>
+    <nav>
+        <a href="index.html">Menu</a>
+        <a href="galeria.html">Galería</a>
+        <a href="inicio.html">Contacto</a>
+        <a href="inscripcion.html">Inscripciones</a>
+    </nav>
+
+    <!-- PORTADA -->
+    <section class="portada">
+
+        <div class="texto-portada">
+
+            <h2>Momentos que forman parte de nuestra comunidad</h2>
+
+            <p>
+                En esta galería queremos compartir algunos momentos
+                de la vida escolar del CETis 128, así como fotografías
+                relacionadas con nuestro interés por el ajedrez.
+
+                Cada imagen representa una parte de las experiencias
+                que vivimos como estudiantes.
+            </p>
+
+        </div>
+
+        <div class="imagen-mascara">
+
+            <img
+                src="https://eldiariodesonora.com.mx/uploads/images/migration/image_750_308694.webp"
+                alt="Actividad escolar en el CETis 128"
+            >
+
+        </div>
+
+    </section>
+
+    <!-- GALERIA DE IMAGENES -->
+    <section class="contenedor">
+
+        <h2 class="titulo">Galería de nuestro plantel</h2>
+
+        <div class="linea"></div>
+
+        <p class="subtitulo">
+            Fotografías de actividades y momentos de la comunidad CETis 128.
+        </p>
+
+        <div class="galeria">
+
+            <div class="foto">
+
+                <img
+                    src=""
+                    alt=""
+                >
+
+                <div class="descripcion-foto">
+                    <h3>Comunidad estudiantil</h3>
+                    <p>
+                        Una muestra de la convivencia y participación
+                        de estudiantes en actividades del plantel.
+                    </p>
+                </div>
+
+            </div>
+
+            <div class="foto">
+
+                <img
+                    src=""
+                    alt=""
+                >
+
+                <div class="descripcion-foto">
+                    <h3>Celebrando nuestra historia</h3>
+                    <p>
+                        Imagen relacionada con los festejos del
+                        aniversario del CETis 128.
+                    </p>
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- ESPACIOS PARA FOTOS DEL CLUB -->
+    <section class="contenedor">
+
+        <h2 class="titulo">Nuestros momentos de ajedrez</h2>
+
+        <div class="linea"></div>
+
+        <p class="subtitulo">
+
+        <div class="espacio-fotos">
+
+            <div class="foto-vacia">
+                <div>
+                    <span><img src="simona.jpg" height="180" width="220"></span>
+                </div>
+            </div>
+
+            <div class="foto-vacia">
+                <div>
+                    <span><img src="club.jpg" height="180px" width="220px"></span>
+                </div>
+            </div>
+
+            <div class="foto-vacia">
+                <div>
+                    <span><img src="Azimero.jpg" height="180" width="220"></span>
+                   
+                </div>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- ESPACIO PARA AUDIO -->
+    <section class="audio">
+
+        <h2></h2>
+
+        <p>
+           
+        </p>
+
+        <div class="audio-espacio">
+            
+        </div>
+
+
+        <audio controls>
+            <source src="audioproyecto.mp3">
+            Tu navegador no soporta audio.
+        </audio>
+
+        -->
+
+    </section>
+    <footer>
+
+        <p><span>Club de Ajedrez CETis 128</span></p>
+
+        <p>Nogales, Sonora, México.</p>
+
+        <p>Proyecto escolar | 2026</p>
+
+    </footer>
+
+</body>
+</html>
